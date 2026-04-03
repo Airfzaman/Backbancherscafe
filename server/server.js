@@ -149,7 +149,7 @@ await connectCloudinary();
 
 // Allow multiple origins
 // const allowedOrigins = ['http://localhost:5173','https://e-grobery-n7cv.vercel.app','https://www.groberyy.com']; // <-- Add any other allowed origins if needed
-const allowedOrigins = ['http://localhost:5173','http://localhost:4000']; // <-- Add any other allowed origins if needed
+const allowedOrigins = ['http://localhost:5173','http://localhost:4000','https://backbancherscafe.vercel.app']; // <-- Add any other allowed origins if needed
 
 // Middleware
 app.use(express.json());

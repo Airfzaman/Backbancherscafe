@@ -74,7 +74,6 @@ const ProductCard = ({ product }) => {
       setShowModal(true);
     }
   };
-
   return (
     <>
       <div
@@ -96,13 +95,13 @@ const ProductCard = ({ product }) => {
             className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
           /> */}
           <img
-    src={product.image?.[0] || "/placeholder.png"}
-    alt={product.name}
-    className="w-full h-full object-cover"
-  />
+            src={product.image?.[0] || "/placeholder.png"}
+            alt={product.name}
+            className="w-full h-full object-cover"
+          />
 
           {/* 🟢 Veg / 🔴 Non-veg */}
-          {product.isVeg !== undefined && (
+          {/* {product.isVeg !== undefined && (
             <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-1.5 py-1 rounded">
               <div
                 className={`w-3 h-3 rounded-sm border ${
@@ -113,6 +112,27 @@ const ProductCard = ({ product }) => {
                   className={`w-1.5 h-1.5 rounded-full ${
                     product.isVeg ? "bg-green-600" : "bg-red-600"
                   }`}
+                />
+              </div>
+            </div>
+          )} */}
+          {product.foodType && (
+            <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-1.5 py-1 rounded">
+              <div
+                className={`w-3 h-3 rounded-sm border flex items-center justify-center ${product.foodType === "veg"
+                    ? "border-green-600"
+                    : product.foodType === "non-veg"
+                      ? "border-red-600"
+                      : "border-blue-600"
+                  }`}
+              >
+                <div
+                  className={`w-1.5 h-1.5 rounded-full ${product.foodType === "veg"
+                      ? "bg-green-600"
+                      : product.foodType === "non-veg"
+                        ? "bg-red-600"
+                        : "bg-blue-600"
+                    }`}
                 />
               </div>
             </div>

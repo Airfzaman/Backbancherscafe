@@ -60,7 +60,15 @@ const VariantSelectorModal = ({ product, onClose, onAdd }) => {
         </div>
 
         {/* Variants */}
-        <div className="space-y-3">
+        {/*<div className="space-y-3"> */}
+        <div
+  className={`space-y-3 ${
+    product.variants.length > 3
+      ? "max-h-60 overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-gray-700"
+      : ""
+  }`}
+>
+        
           {product.variants.map((variant, idx) => (
             <div
               key={idx}

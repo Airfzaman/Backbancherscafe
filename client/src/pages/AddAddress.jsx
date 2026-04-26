@@ -162,32 +162,6 @@ const AddAddress = () => {
     setShowLocationModal(true);
   };
 
-  // const onSubmitHandler = async (e) => {
-  //   e.preventDefault();
-
-  //   if (!address.latitude || !address.longitude) {
-  //     const success = await geocodeManualAddress();
-  //     if (!success) return;
-  //   }
-  //   if (checkIfLocationIsServiceable(address.latitude, address.longitude)) {
-  //   try {
-  //     const { data } = await axios.post("/api/address/add", {
-  //       address,
-  //       userId: user._id,
-  //     });
-
-  //     if (data.success) {
-  //       toast.success(data.message);
-  //       navigate("/cart");
-  //     } else {
-  //       toast.error(data.message);
-  //     }
-  //   } catch (error) {
-  //     toast.error(error.message || "Something went wrong");
-  //   }
-  // } 
-  // };
-
   const onSubmitHandler = async (e) => {
   e.preventDefault();
 
@@ -215,47 +189,6 @@ const AddAddress = () => {
       return;
     }
   }
-  // Step 2: Check if coordinates are serviceable
-  // const checkIfLocationIsServiceable = (lat, lng) => {
-  //   const centerLat = parseFloat(import.meta.env.VITE_SERVICE_CENTER_LAT);
-  //   const centerLng = parseFloat(import.meta.env.VITE_SERVICE_CENTER_LNG);
-  //   const maxDistance = parseFloat(import.meta.env.VITE_SERVICE_RADIUS_KM);
-
-  //   const distance = getDistanceFromLatLonInKm(centerLat, centerLng, lat, lng);
-  //   setDeliveryDistance(Math.round(distance));
-
-  //   if (distance <= maxDistance) {
-  //     toast.success("We deliver in your area!");
-  //     return true;
-  //   } else {
-  //     toast.error("Sorry, this location is not serviceable.");
-  //     navigate("/not-serviceable");
-  //     return false;
-  //   }
-  // };
-
-  // Step 2: Check if location is within serviceable area
-  // const centerLat = parseFloat(import.meta.env.VITE_SERVICE_CENTER_LAT);
-  // const centerLng = parseFloat(import.meta.env.VITE_SERVICE_CENTER_LNG);
-  // const maxDistance = parseFloat(import.meta.env.VITE_SERVICE_RADIUS_KM);
-
-  // const toRad = (value) => (value * Math.PI) / 180;
-  // const R = 6371;
-  // const dLat = toRad(address.latitude - centerLat);
-  // const dLng = toRad(address.longitude - centerLng);
-  // const a =
-  //   Math.sin(dLat / 2) ** 2 +
-  //   Math.cos(toRad(centerLat)) *
-  //     Math.cos(toRad(address.latitude)) *
-  //     Math.sin(dLng / 2) ** 2;
-  // const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  // const distance = R * c;
-
-  // if (distance > maxDistance) {
-  //   toast.error("This location is not serviceable.");
-  //   navigate("/not-serviceable");
-  //   return;
-  // }
   const isServiceable = checkIfLocationIsServiceable(address.latitude, address.longitude);
   if (!isServiceable) return; // ⛔ Prevent saving if not serviceable
   // Step 3: Save address
@@ -275,12 +208,6 @@ const AddAddress = () => {
     toast.error(error.message || "Something went wrong");
   }
 };
-
-
-  // useEffect(() => {
-  //   if (!user) navigate("/cart");
-  // }, []);
-
 useEffect(() => {
   if (!user) {
     toast.error("Please log in to continue");
@@ -339,7 +266,7 @@ useEffect(() => {
               <button
                 type="button"
                 onClick={getCurrentLocation}
-                className="w-full bg-gray-100 border border-gray-300 text-sm py-3 rounded hover:bg-gray-200 transition mb-4"
+                className="w-full bg-gray-700 border border-gray-300 text-sm py-3 rounded hover:bg-gray-900 transition mb-4"
               >
                 Use Current Location
               </button>

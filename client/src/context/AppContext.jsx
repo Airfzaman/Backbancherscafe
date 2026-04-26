@@ -4,7 +4,8 @@ import toast from "react-hot-toast";
 import axios from "axios";
 import { demoProducts } from "../data/demoProducts"; // ✅ demo data
 axios.defaults.withCredentials = true;
-axios.defaults.baseURL = "/api";
+// axios.defaults.baseURL = "/api";
+axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL;
 axios.defaults.withCredentials = true;
 console.log("ENV:", import.meta.env.VITE_BACKEND_URL);
 export const AppContext = createContext();

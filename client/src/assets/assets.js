@@ -166,8 +166,8 @@ export const categories = [
     bgColor: "#78350f",
   },
   {
-    text: "Biryani",
-    path: "biryani",
+    text: "Combos",
+    path: "combos",
     image: "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a",
     bgColor: "#92400e",
   },

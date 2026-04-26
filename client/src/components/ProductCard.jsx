@@ -88,17 +88,23 @@ const ProductCard = ({ product }) => {
         }}
       >
         {/* 🖼️ Image */}
-        <div className="relative w-full h-[170px] overflow-hidden">
+        {/* <div className="relative w-full h-[170px] overflow-hidden"> */}
+        <div className="relative w-full h-[140px] sm:h-[160px] md:h-[180px] overflow-hidden">
           {/* <img
             src={product.image?.[0] || "/placeholder.png"}
             alt={product.name}
             className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
           /> */}
-          <img
+          {/* <img
             src={product.image?.[0] || "/placeholder.png"}
             alt={product.name}
-            className="w-full h-full object-cover"
-          />
+            className="w-full h-full object-contain"
+          /> */}
+          <img
+    src={product.image?.[0] || "/placeholder.png"}
+    alt={product.name}
+    className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
+  />
 
           {/* 🟢 Veg / 🔴 Non-veg */}
           {/* {product.isVeg !== undefined && (

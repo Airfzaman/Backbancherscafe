@@ -54,7 +54,8 @@ const Cart = () => {
   // ================= ADDRESS =================
   const getUserAddress = async () => {
     try {
-      const { data } = await axios.get("/api/address/get");
+      // const { data } = await axios.get("/api/address/get");
+      const { data } = await axios.get("/address/get");
 
       if (data.success) {
         setAddresses(data.addresses);
@@ -106,7 +107,9 @@ const Cart = () => {
     try {
   if (paymentOption === "COD") {
     const { data } = await axios.post(
-      "/api/order/cod",
+      "/order/cod",
+    // const { data } = await axios.post(
+    //   "/api/order/cod",
       {
         // ❌ removed userId
         userId: user._id,
@@ -414,7 +417,7 @@ const Cart = () => {
           </div>
         ))}
 
-        <div className="mt-10 block lg:hidden">
+        {/* <div className="mt-10 block lg:hidden">
   <h2 className="text-lg font-semibold mb-4 text-white">
     You may also like
   </h2>
@@ -442,8 +445,26 @@ const Cart = () => {
       ))}
 
   </div>
-</div>
+</div> */}
+<div className="mt-10 block lg:hidden">
+  <h2 className="text-lg font-semibold mb-4 text-white">
+    You may also like
+  </h2>
 
+  <div className="flex gap-4 overflow-x-auto scroll-smooth pb-3">
+    {products
+      .filter((item) => !cartArray.some((p) => p._id === item._id))
+      .slice(0, 20)
+      .map((item) => (
+        <div
+          key={item._id}
+          className="shrink-0 w-[200px] sm:w-[220px] md:w-[240px]"
+        >
+          <ProductCard product={item} />
+        </div>
+      ))}
+  </div>
+</div>
       </div>
 
       {/* 🔥 Swiggy Style Horizontal Slider */}

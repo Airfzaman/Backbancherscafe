@@ -11,15 +11,17 @@ const Orders = () => {
   const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeOrder, setActiveOrder] = useState(null);
-
   // ================= FETCH ORDERS =================
   const fetchOrders = async () => {
     try {
       setLoading(true);
 
-      const { data } = await axios.get('/api/order/user', {
+      const { data } = await axios.get('/order/user', {
         withCredentials: true,
       });
+      // const { data } = await axios.get('/api/order/user', {
+      //   withCredentials: true,
+      // });
 
       console.log("ORDERS:", data);
 
@@ -92,44 +94,62 @@ const Orders = () => {
 
                   {/* ORDER SUMMARY */}
                   <div className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-between gap-2 text-sm font-medium text-gray-300">
-                    <span>Order ID: {order._id}</span>
+                    {/* <span>Order ID: {order._id}</span> */}
+                    <span>Order ID: {order.orderNumber}</span>
                     <span>Payment: {order.paymentType}</span>
                     <span>Total: {currency}{order.amount}</span>
                   </div>
 
-                  {/* ITEMS */}
                   <div className="space-y-3 max-h-28 overflow-y-auto pr-1">
-                    {order.items?.map((item, i) => (
-                      <div
-                        key={i}
-                        className="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-3 border border-gray-800 rounded-lg bg-gray-800"
-                      >
-                        <img
-                          src={item.product.image[0]}
-                          alt={item.product.name}
-                          className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
-                        />
+  {order.items?.map((item, i) => {
+    
+    // 🛑 Prevent crash (VERY IMPORTANT)
+    if (!item?.product || typeof item.product === "string") {
+      return (
+        <div
+          key={i}
+          className="p-3 border border-gray-800 rounded-lg bg-gray-800 text-gray-400 text-sm"
+        >
+          Product not available
+        </div>
+      );
+    }
 
-                        <div className="flex-1 w-full">
-                          <h4 className="text-sm font-medium text-gray-100 line-clamp-2">
-                            {item.product.name}
-                          </h4>
+    return (
+      <div
+        key={i}
+        className="flex items-center gap-3 p-3 border border-gray-800 rounded-lg bg-gray-800"
+      >
+        {/* ✅ SAFE IMAGE */}
+        <img
+          src={item?.product?.image?.[0] || "/placeholder.png"}
+          alt={item?.product?.name || "product"}
+          className="w-12 h-12 sm:w-14 sm:h-14 object-contain bg-gray-700 rounded-md p-1 flex-shrink-0"
+        />
 
-                          <p className="text-xs text-gray-400">
-                            {item.variant?.label}
-                          </p>
+        {/* ✅ INFO */}
+        <div className="flex-1">
+          <h4 className="text-sm font-medium text-gray-100 line-clamp-2">
+            {item?.product?.name || "Product"}
+          </h4>
 
-                          <p className="text-xs text-gray-400">
-                            x{item.quantity}
-                          </p>
-                        </div>
+          <p className="text-xs text-gray-400">
+            {item?.variant?.label || "Default"}
+          </p>
 
-                        <span className="text-sm font-semibold text-gray-100 self-end sm:self-auto">
-                          {currency}{(item.variant?.offerPrice || 0) * item.quantity}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+          <p className="text-xs text-gray-400">
+            x{item?.quantity || 0}
+          </p>
+        </div>
+
+        {/* ✅ PRICE */}
+        <span className="text-sm font-semibold text-gray-100">
+          {currency}{(item?.variant?.offerPrice || 0) * (item?.quantity || 0)}
+        </span>
+      </div>
+    );
+  })}
+</div>
 
                   {/* PRICE DETAILS */}
                   <div className="pt-4 space-y-2">

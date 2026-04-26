@@ -23,7 +23,8 @@ const Login = () => {
       event.preventDefault();
 
       if (state === "forgot") {
-        const { data } = await axios.post(`/api/user/forgot-password`, { email });
+        // const { data } = await axios.post(`/api/user/forgot-password`, { email });
+        const { data } = await axios.post(`/user/forgot-password`, { email });
         if (data.success) {
           toast.success(data.message);
           setState("login");
@@ -33,11 +34,24 @@ const Login = () => {
         return;
       }
 
-      const { data } = await axios.post(`/api/user/${state}`, {
-        name,
-        email,
-        password
-      });
+      // const { data } = await axios.post(`/api/user/${state}`, {
+      //   name,
+      //   email,
+      //   password
+      // });
+      const { data } = await axios.post(
+  `/user/${state}`,
+  //     const { data } = await axios.post(
+  // `/api/user/${state}`,
+  {
+    name,
+    email,
+    password
+  },
+  {
+    withCredentials: true // 🔥 THIS IS THE MISSING PIECE
+  }
+);
 
       if (data.success) {
         setUser(data.user);

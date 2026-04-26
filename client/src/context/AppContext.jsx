@@ -3,10 +3,9 @@ import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import axios from "axios";
 import { demoProducts } from "../data/demoProducts"; // ✅ demo data
-
 axios.defaults.withCredentials = true;
-// axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL;
-axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL;
+axios.defaults.baseURL = "/api";
+axios.defaults.withCredentials = true;
 console.log("ENV:", import.meta.env.VITE_BACKEND_URL);
 export const AppContext = createContext();
 // axios.defaults.baseURL = "http://localhost:4000";
@@ -29,7 +28,8 @@ export const AppContextProvider = ({ children }) => {
   // ✅ Fetch Seller (optional)
   const fetchSeller = async () => {
     try {
-      const { data } = await axios.get("/api/seller/is-auth");
+      // const { data } = await axios.get("/api/seller/is-auth");
+      const { data } = await axios.get("/seller/is-auth");
       setIsSeller(data.success);
     } catch {
       setIsSeller(false);
@@ -40,7 +40,8 @@ export const AppContextProvider = ({ children }) => {
   console.log(axios.defaults.baseURL);
   const fetchUser = async () => {
     try {
-      const { data } = await axios.get("/api/user/is-auth");
+      // const { data } = await axios.get("/api/user/is-auth");
+      const { data } = await axios.get("/user/is-auth");
       if (data.success) {
         setUser(data.user);
         setCartItems(Array.isArray(data.user.cartItems) ? data.user.cartItems : []);
@@ -51,15 +52,12 @@ export const AppContextProvider = ({ children }) => {
     }
   };
 
-  // ❌ DISABLED PRODUCT API (we are using demo only)
-  // const fetchProducts = () => {
-  //   setProducts(demoProducts);
-  // };
   const [products, setProducts] = useState([]);
 
 const fetchProducts = async () => {
   try {
-    const { data } = await axios.get("/api/product/list");
+    // const { data } = await axios.get("/api/product/list");
+    const { data } = await axios.get("/product/list");
 
     if (data.success) {
       setProducts(data.products);
@@ -75,50 +73,7 @@ useEffect(() => {
   fetchProducts();
 }, []);
 
-  // ✅ Add to Cart (restaurant logic)
-  // const addToCart = (productId) => {
-  //   setCartItems((prev) => {
-  //     const existing = prev.find(item => item.productId === productId);
-
-  //     if (existing) {
-  //       return prev.map(item =>
-  //         item.productId === productId
-  //           ? { ...item, quantity: item.quantity + 1 }
-  //           : item
-  //       );
-  //     } else {
-  //       return [...prev, { productId, quantity: 1 }];
-  //     }
-  //   });
-
-  //   toast.success("Added to Cart");
-  // };
-
-//   const addToCart = (productId, variant, qty = 1) => {
-//   if (!variant) {
-//     toast.error("Select variant");
-//     return;
-//   }
-
-//   setCartItems((prev) => {
-//     const existing = prev.find(
-//       item =>
-//         item.productId === productId &&
-//         item.variant?.label === variant.label
-//     );
-
-//     if (existing) {
-//       return prev.map(item =>
-//         item.productId === productId &&
-//         item.variant?.label === variant.label
-//           ? { ...item, quantity: item.quantity + qty }
-//           : item
-//       );
-//     } else {
-//       return [...prev, { productId, variant, quantity: qty }];
-//     }
-//   });
-// };
+ 
 const addToCart = (productId, variant, qty = 1) => {
   if (!variant) {
     toast.error("Please select a variant");
@@ -178,39 +133,6 @@ const addToCart = (productId, variant, qty = 1) => {
     return cartItems.reduce((acc, item) => acc + item.quantity, 0);
   };
 
-  // ✅ Cart amount (fixed pricing)
-  // const getCartAmount = () => {
-  //   let total = 0;
-
-  //   for (const item of cartItems) {
-  //     const product = products.find(p => p._id === item.productId);
-
-  //     if (product) {
-  //       total += product.offerPrice * item.quantity;
-  //     }
-  //   }
-
-  //   return total;
-  // };
-
-//   const getCartAmount = () => {
-//   let total = 0;
-
-//   for (const item of cartItems) {
-//     const product = products.find(p => p._id === item.productId);
-
-//     if (product) {
-//       const selectedVariant =
-//         typeof item.variant === "string"
-//           ? product.variants.find(v => v.label === item.variant)
-//           : item.variant;
-
-//       total += (selectedVariant?.offerPrice || 0) * item.quantity;
-//     }
-//   }
-
-//   return total;
-// };
 const getCartAmount = () => {
   let total = 0;
 
@@ -230,18 +152,11 @@ const getCartAmount = () => {
   return total;
 };
 
-  // 🔁 Initial Load (NO PRODUCT API)
-  useEffect(() => {
-    fetchUser();
-    fetchSeller();
-    setProducts(demoProducts); // 🔥 always demo
-  }, []);
-
-  // 🔁 Sync cart (optional)
   useEffect(() => {
     const updateCart = async () => {
       try {
-        await axios.post("/api/cart/update", { cartItems });
+        // await axios.post("/api/cart/update", { cartItems });
+        await axios.post("/cart/update", { cartItems });
       } catch (err) {
         console.log("Cart sync skipped");
       }

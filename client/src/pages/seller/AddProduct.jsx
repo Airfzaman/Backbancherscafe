@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { assets, categories } from '../../assets/assets';
 import { useAppContext } from '../../context/AppContext';
@@ -34,18 +33,6 @@ const AddProduct = () => {
     }
 
     try {
-      // const productData = {
-      //   name,
-      //   description: description.split('\n'),
-      //   category,
-      //   variants: variants.map(v => ({
-      //     label: v.label,
-      //     price: Number(v.price),
-      //     offerPrice: Number(v.offerPrice || v.price),
-      //   })),
-      //   isVeg,
-      //   isBestSeller,
-      // };
       const productData = {
         name,
         description: description.split('\n'),
@@ -201,38 +188,6 @@ const AddProduct = () => {
             + Add Variant
           </button>
         </div>
-
-        {/* Toggles */}
-        {/* <div className="flex gap-6">
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={isVeg}
-              onChange={() => setIsVeg(!isVeg)}
-            />
-            Veg 🌱
-          </label>
-          <p className="text-sm mb-1 text-gray-400">Food Type</p>
-          <select
-            value={foodType}
-            onChange={(e) => setFoodType(e.target.value)}
-            className="w-full bg-gray-800 border border-gray-700 px-4 py-2 rounded-lg"
-          >
-            <option value="veg">Veg 🌱</option>
-            <option value="non-veg">Non-Veg 🍗</option>
-            <option value="drink">Drink 🥤</option>
-          </select>
-
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={isBestSeller}
-              onChange={() => setIsBestSeller(!isBestSeller)}
-            />
-            Bestseller 🔥
-          </label>
-        </div> */}
-        {/* Food Type */}
         <div>
           <p className="text-sm mb-1 text-gray-400">Food Type</p>
           <select

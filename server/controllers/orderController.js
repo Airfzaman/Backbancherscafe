@@ -12,165 +12,7 @@ const razorpayInstance = new Razorpay({
   key_secret: process.env.RAZORPAY_SECRET,
 });
 export const placeOrderCOD = async (req, res) => {
-  // try {
-  //   // const { userId, items, address, shippingFee = 0, amount } = req.body;
-  //   const userId = req.userId; // ✅ from middleware
-  // const { items, address, shippingFee, amount } = req.body;
-
-  //   if (!address || !Array.isArray(items) || items.length === 0) {
-  //     return res.json({ success: false, message: "Invalid data" });
-  //   }
-
-  //   // ✅ Validate items
-  //   for (const item of items) {
-  //     const product = await Product.findById(item.product);
-  //     if (!product) throw new Error("Invalid product ID");
-
-  //     if (
-  //       !item.variant ||
-  //       typeof item.variant.offerPrice !== "number" ||
-  //       typeof item.quantity !== "number"
-  //     ) {
-  //       throw new Error("Invalid variant or quantity");
-  //     }
-  //   }
-
-  //   // ✅ Save order
-  //   const order = await Order.create({
-  //     userId,
-  //     items: items.map(item => ({
-  //       product: item.product,
-  //       variant: item.variant,
-  //       quantity: item.quantity,
-  //     })),
-  //     amount,
-  //     address,
-  //     shippingFee,
-  //     paymentType: "COD",
-  //   });
-
-  //   // ✅ Fetch user + address
-  //   const user = await User.findById(userId);
-  //   // const userAddress = await Address.findById(address);
-  //   const userAddress = await Address.findById(address);
-
-  //   // ✅ Build items string
-  //   const orderItems = items
-  //     .map(
-  //       (item) =>
-  //         `${item.variant.label} - Qty: ${item.quantity} - ₹${item.variant.offerPrice}`
-  //     )
-  //     .join("\n");
-
-  //   // ✅ Google Maps link
-  //   let mapLink = "";
-  //   if (userAddress?.latitude && userAddress?.longitude) {
-  //     mapLink = `https://www.google.com/maps?q=${userAddress.latitude},${userAddress.longitude}`;
-  //   }
-
-  //   // ✅ Final message
-  //   const message =
-  //     `🛒 Groberyy New Order\n\n` +
-  //     `📦 Order ID: ${order._id}\n` +
-  //     `👤 Customer: ${user?.name || "Customer"}\n` +
-  //     `📞 Phone: ${userAddress?.phone || "Not Provided"}\n\n` +
-  //     `📍 Address:\n${userAddress?.street || ""}, ${userAddress?.city || ""}, ${userAddress?.state || ""}\n\n` +
-  //     `🛍 Items:\n${orderItems}\n\n` +
-  //     `🚚 Shipping Fee: ₹${shippingFee}\n` +
-  //     `💰 Total: ₹${amount}\n\n` +
-  //     `${mapLink ? `📍 Map: ${mapLink}` : ""}`;
-
-  //   // ✅ Multiple WhatsApp numbers
-  //   const phoneNumbers = [
-  //     "919394332125", // admin
-  //     "919395486128", // delivery
-  //   ];
-
-  //   const whatsappLinks = phoneNumbers.map(
-  //     (number) =>
-  //       `https://api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(message)}`
-  //   );
-
-  //   return res.json({
-  //     success: true,
-  //     message: "Order Placed Successfully",
-  //     whatsappLinks, // ✅ multiple links
-  //   });
-
-  // } catch (error) {
-  //   return res.json({ success: false, message: error.message });
-  // }
-//   try {
-//   const { userId, items, address, shippingFee = 0, amount } = req.body;
-
-//   if (!address || !Array.isArray(items) || items.length === 0) {
-//     return res.json({ success: false, message: "Invalid data" });
-//   }
-
-//   for (const item of items) {
-//     const product = await Product.findById(item.product);
-//     if (!product) {
-//       throw new Error("Invalid product ID");
-//     }
-
-//     if (
-//       !item.unit ||
-//       typeof item.unit.sellingPrice !== "number" ||
-//       typeof item.quantity !== "number"
-//     ) {
-//       throw new Error("Invalid unit or quantity");
-//     }
-//   }
-
-//   // ✅ Create order
-//   const order = await Order.create({
-//     userId,
-//     items,
-//     amount,
-//     address,
-//     shippingFee,
-//     paymentType: "COD",
-//   });
-
-//   // ✅ Get user
-//   const user = await User.findById(userId);
-
-//   // ✅ Format order items
-//   const orderItems = items
-//     .map(
-//       (item) =>
-//         `${item.unit.label} - Qty: ${item.quantity} - ₹${item.unit.sellingPrice}`
-//     )
-//     .join("\n");
-
-//   // ✅ Telegram Message
-//   const message =
-//     `🛒 *New Groberyy Order*\n\n` +
-//     `👤 Customer: ${user?.name}\n` +
-//     `📦 Order ID: ${order._id}\n\n` +
-//     `🛍 Items:\n${orderItems}\n\n` +
-//     `🚚 Shipping Fee: ₹${shippingFee}\n` +
-//     `💰 Total: ₹${amount}`;
-
-//   // ✅ Send to Telegram
-//   const botToken = process.env.TELEGRAM_BOT_TOKEN;
-//   const chatId = process.env.TELEGRAM_CHAT_ID;
-
-//   await axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-//     chat_id: chatId,
-//     text: message,
-//     parse_mode: "Markdown",
-//   });
-
-//   return res.json({
-//     success: true,
-//     message: "Order Placed & Sent to Telegram ✅",
-//   });
-
-// } catch (error) {
-//   return res.json({ success: false, message: error.message });
-// }
-
+  
 try {
   // const userId = req.userId;
   const userId = req.userId || req.body.userId;
@@ -350,18 +192,22 @@ export const verifyRazorpayPayment = async (req, res) => {
   }
 };
 
-// ================== USER ORDERS ==================
 export const getUserOrders = async (req, res) => {
   try {
-    // const { userId } = req.body;
-    const userId = req.userId; 
+    const userId = req.userId;
+
     const orders = await Order.find({
       userId,
       $or: [{ paymentType: "COD" }, { isPaid: true }],
     })
-      .populate("items.product address")
+      .populate({
+        path: "items.product",
+        select: "name image category",
+      })
+      .populate("address")
       .sort({ createdAt: -1 });
 
+    // ✅ THIS WAS MISSING
     res.json({ success: true, orders });
 
   } catch (error) {
